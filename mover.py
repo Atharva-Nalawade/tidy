@@ -1,0 +1,17 @@
+import shutil
+
+def safe_destination(destination):
+    # return like the safe path
+    c = 1
+    name = destination.stem
+    while destination.exists():
+        new_name = f"{name} ({c}){destination.suffix}"
+        destination = destination.parent / new_name
+        c += 1
+    return destination
+
+def move(source, destination):
+    safe = safe_destination(destination)
+    safe.parent.mkdir(parents=True, exist_ok=True)
+    shutil.move(source, safe)
+    return safe
