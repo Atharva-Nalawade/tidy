@@ -1,10 +1,7 @@
 from pathlib import Path
+import shutil
 
 sandbox = Path("sandbox")
-
-for item in sandbox.iterdir():
-    if item.is_file():
-        print(f"{item.name} : {item.suffix}")
 
 rules = {
     ".jpg": "Images",
@@ -44,5 +41,16 @@ rules = {
 
 for item in sandbox.iterdir():
     if item.is_file():
+        
         destination = sandbox / rules.get(item.suffix.lower(), "Other") / item.name
+        
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        c = 1
+
+        while destination.exists():
+            new_name = f"{item.stem} ({c}){item.suffix}"
+            destination = destination.parent / new_name
+            c+=1
+        
+        shutil.move(item, destination)
         print(f"{item.name} -> {destination}")
