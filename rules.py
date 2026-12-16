@@ -1,39 +1,23 @@
+from pathlib import Path
+import tomllib
 
-RULES = {
-    ".jpg": "Images",
-    ".jpeg": "Images",
-    ".png": "Images",
-    ".gif": "Images",
-    ".webp": "Images",
-    ".heic": "Images",
-    ".pdf": "Docs",
-    ".docx": "Docs",
-    ".doc": "Docs",
-    ".txt": "Docs",
-    ".md": "Docs",
-    ".pptx": "Docs",
-    ".xlsx": "Docs",
-    ".py": "Code",
-    ".js": "Code",
-    ".java": "Code",
-    ".cpp": "Code",
-    ".c": "Code",
-    ".html": "Code",
-    ".css": "Code",
-    ".mp3": "Audio",
-    ".wav": "Audio",
-    ".m4a": "Audio",
-    ".mp4": "Video",
-    ".mov": "Video",
-    ".mkv": "Video",
-    ".zip": "Archives",
-    ".rar": "Archives",
-    ".tar": "Archives",
-    ".gz": "Archives",
-    ".dmg": "Installers",
-    ".exe": "Installers",
-    ".pkg": "Installers"
-}
+
+def load_category(path):
+    with path.open("rb") as myfile:
+        data = tomllib.load(myfile)
+        return data
+
+def build_rules(data):
+    dict = {}
+    for cat in data["categories"]:
+        for item in data["categories"][cat]:
+            if f".{item.lower()}" in dict and dict[f".{item.lower()}"] != cat:
+                raise ValueError(f".{item.lower()} detected in multiple categories!")
+            dict[f".{item.lower()}"] = cat
+    return dict
+
+RULES = build_rules(load_category(Path("rules.toml")))
+
 
 def get_category(path):
     return RULES.get(path.suffix.lower(), "Other")
