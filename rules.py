@@ -8,16 +8,14 @@ def load_category(path):
         return data
 
 def build_rules(data):
-    dict = {}
+    mapping = {}
     for cat in data["categories"]:
         for item in data["categories"][cat]:
-            if f".{item.lower()}" in dict and dict[f".{item.lower()}"] != cat:
+            if f".{item.lower()}" in mapping and mapping[f".{item.lower()}"] != cat:
                 raise ValueError(f".{item.lower()} detected in multiple categories!")
-            dict[f".{item.lower()}"] = cat
-    return dict
-
-RULES = build_rules(load_category(Path("rules.toml")))
+            mapping[f".{item.lower()}"] = cat
+    return mapping
 
 
-def get_category(path):
-    return RULES.get(path.suffix.lower(), "Other")
+def get_category(path, config):
+    return config.get(path.suffix.lower(), "Other")
