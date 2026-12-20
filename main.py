@@ -14,14 +14,13 @@ def main():
                 raise ValueError("The folder provide doesn't exist")
         data = rules.load_category(args.rules)
         config = rules.build_rules(data)
-        for item in folder.iterdir():
-            if item.is_file():
-                destination = planner.planner_destination(item, folder, config)
-                if not args.dry_run:
-                    final = mover.move(item, destination)
-                    print(f"{item.name} -> {final}")
-                else:
-                    print(f"{item.name} -> {destination}")
+        plans = planner.build_plan(args.folder, config)
+        for plan in plans:
+            if args.dry_run:
+                print(f"{plan[0]} -> {plan[1]}")
+            else:
+                final = mover.move(plan[0], plan[1])
+                print(f"{plan[0]} -> {final}")
     elif args.command == "undo":
         print("Undo not implementd yet")
     elif args.command == "dupes":

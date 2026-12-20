@@ -1,10 +1,12 @@
 import shutil
 
-def safe_destination(destination):
+def safe_destination(destination, reserved=None):
     # return like the safe path
     c = 1
+    if reserved is None:
+        reserved = set()
     name = destination.stem
-    while destination.exists():
+    while destination.exists() or destination in reserved:
         new_name = f"{name} ({c}){destination.suffix}"
         destination = destination.parent / new_name
         c += 1
