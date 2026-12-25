@@ -10,5 +10,6 @@ def parse_input():
     sort.add_argument("--dry-run", action="store_true")
     sort.add_argument("--rules", help="this is the rules of categorization",default="rules.toml", type=Path)
     dupes.add_argument("folder", help="folder to check for duplicates", type=Path)
+    undo.add_argument("folder", help="The directory of the folder you want to sort",type=Path)
     parse = main.parse_args()
     return parse

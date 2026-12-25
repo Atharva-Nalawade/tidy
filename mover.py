@@ -17,3 +17,10 @@ def move(source, destination):
     safe.parent.mkdir(parents=True, exist_ok=True)
     shutil.move(source, safe)
     return safe
+
+def restore(source, destination):
+    if not source.is_file() or destination.exists(): return False
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    shutil.move(source, destination)
+    return True
+    
