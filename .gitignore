@@ -4,5 +4,5 @@ __pycache__/
 .DS_Store
 .venv-old/sandbox/
 NOTES.md
-sandbox/
+/sandbox*/
 .venv-old/
